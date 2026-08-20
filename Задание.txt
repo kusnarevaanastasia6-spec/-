@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание: чередование гласных в корне</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+        h2 {
+            color: #764ba2;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        .word-group {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+        .word-item {
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border-left: 3px solid #764ba2;
+        }
+        .word-input {
+            border: none;
+            border-bottom: 2px solid #667eea;
+            font-size: 1.1em;
+            padding: 5px;
+            width: 40px;
+            text-align: center;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .word-input:focus {
+            outline: none;
+            border-bottom-color: #764ba2;
+            background: #f0f0f0;
+        }
+        .word-input.correct {
+            background: #d4edda;
+            border-bottom-color: #28a745;
+            color: #155724;
+        }
+        .word-input.incorrect {
+            background: #f8d7da;
+            border-bottom-color: #dc3545;
+            color: #721c24;
+        }
+        .button-group {
+            text-align: center;
+            margin-top: 30px;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: all 0.3s;
+        }
+        button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .result {
+            text-align: center;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+            display: none;
+        }
+        .result.show {
+            display: block;
+        }
+        .result.success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .result.partial {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .result.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .instructions {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2196F3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📝 Задание: чередование гласных в корне</h1>
+        
+        <div class="instructions">
+            <strong>Инструкция:</strong> Впишите пропущенные буквы в слова. После заполнения нажмите кнопку "Проверить ответы".
+        </div>
+        
+        <form id="exerciseForm">
+            <div class="word-group">
+                <h2>🔤 Чередование кас/кос</h2>
+                
+                <div class="word-item">
+                    Прик<input type="text" class="word-input" data-answer="а" maxlength="1">сался
+                </div>
+                
+                <div class="word-item">
+                    Прик<input type="text" class="word-input" data-answer="о" maxlength="1">сновение
+                </div>
+                
+                <div class="word-item">
+                    К<input type="text" class="word-input" data-answer="о" maxlength="1">сички
+                </div>
+                
+                <div class="word-item">
+                    По к<input type="text" class="word-input" data-answer="а" maxlength="1">сательной
+                </div>
+                
+                <div class="word-item">
+                    К<input type="text" class="word-input" data-answer="о" maxlength="1">снусь
+                </div>
+                
+                <div class="word-item">
+                    Неприк<input type="text" class="word-input" data-answer="о" maxlength="1">саемый
+                </div>
+                
+                <div class="word-item">
+                    К<input type="text" class="word-input" data-answer="о" maxlength="1">снёшься
+                </div>
+                
+                <div class="word-item">
+                    Вык<input type="text" class="word-input" data-answer="о" maxlength="1">сил
+                </div>
+                
+                <div class="word-item">
+                    К<input type="text" class="word-input" data-answer="о" maxlength="1">снитесь
+                </div>
+                
+                <div class="word-item">
+                    Пок<input type="text" class="word-input" data-answer="о" maxlength="1">сившийся
+                </div>
+                
+                <div class="word-item">
+                    Соприк<input type="text" class="word-input" data-answer="а" maxlength="1">салась
+                </div>
+                
+                <div class="word-item">
+                    К<input type="text" class="word-input" data-answer="а" maxlength="1">сание
+                </div>
+                
+                <div class="word-item">
+                    Прик<input type="text" class="word-input" data-answer="о" maxlength="1">снуться
+                </div>
+                
+                <div class="word-item">
+                    К<input type="text" class="word-input" data-answer="о" maxlength="1">сарь
+                </div>
+                
+                <div class="word-item">
+                    Иск<input type="text" class="word-input" data-answer="о" maxlength="1">са
+                </div>
+            </div>
+            
+            <div class="word-group">
+                <h2>🔤 Чередования жег/жиг, бер/бир, блест/блист и другие</h2>
+                
+                <div class="word-item">
+                    Заж<input type="text" class="word-input" data-answer="и" maxlength="1">гательный танец
+                </div>
+                
+                <div class="word-item">
+                    Соб<input type="text" class="word-input" data-answer="и" maxlength="1">раться на экзамен
+                </div>
+                
+                <div class="word-item">
+                    Соб<input type="text" class="word-input" data-answer="е" maxlength="1">ру урожай
+                </div>
+                
+                <div class="word-item">
+                    Изб<input type="text" class="word-input" data-answer="и" maxlength="1">рательная кампания
+                </div>
+                
+                <div class="word-item">
+                    Бл<input type="text" class="word-input" data-answer="е" maxlength="1">стеть на солнце
+                </div>
+                
+                <div class="word-item">
+                    Зап<input type="text" class="word-input" data-answer="и" maxlength="1">рать на замок
+                </div>
+                
+                <div class="word-item">
+                    Расст<input type="text" class="word-input" data-answer="е" maxlength="1">лить скатерть
+                </div>
+                
+                <div class="word-item">
+                    Интересное словосоч<input type="text" class="word-input" data-answer="е" maxlength="1">тание
+                </div>
+                
+                <div class="word-item">
+                    Бл<input type="text" class="word-input" data-answer="е" maxlength="1">снуть умом
+                </div>
+                
+                <div class="word-item">
+                    Бл<input type="text" class="word-input" data-answer="е" maxlength="1">стать в свете
+                </div>
+                
+                <div class="word-item">
+                    Выж<input type="text" class="word-input" data-answer="и" maxlength="1">гать рисунок
+                </div>
+                
+                <div class="word-item">
+                    Зап<input type="text" class="word-input" data-answer="е" maxlength="1">реть дом
+                </div>
+                
+                <div class="word-item">
+                    Приб<input type="text" class="word-input" data-answer="и" maxlength="1">рать комнату
+                </div>
+                
+                <div class="word-item">
+                    Бл<input type="text" class="word-input" data-answer="е" maxlength="1">стящий ответ
+                </div>
+                
+                <div class="word-item">
+                    Зам<input type="text" class="word-input" data-answer="е" maxlength="1">реть от страха
+                </div>
+                
+                <div class="word-item">
+                    Пон<input type="text" class="word-input" data-answer="и" maxlength="1">мать друга
+                </div>
+                
+                <div class="word-item">
+                    Раст<input type="text" class="word-input" data-answer="и" maxlength="1">раться полотенцем
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button type="button" onclick="checkAnswers()">✓ Проверить ответы</button>
+                <button type="button" onclick="showAnswers()">👁 Показать ответы</button>
+                <button type="button" onclick="resetForm()">↺ Начать заново</button>
+            </div>
+            
+            <div id="result" class="result"></div>
+        </form>
+    </div>
+
+    <script>
+        function checkAnswers() {
+            const inputs = document.querySelectorAll('.word-input');
+            let correct = 0;
+            let total = inputs.length;
+            
+            inputs.forEach(input => {
+                const userAnswer = input.value.toLowerCase().trim();
+                const correctAnswer = input.getAttribute('data-answer').toLowerCase();
+                
+                input.classList.remove('correct', 'incorrect');
+                
+                if (userAnswer === correctAnswer) {
+                    input.classList.add('correct');
+                    correct++;
+                } else if (userAnswer !== '') {
+                    input.classList.add('incorrect');
+                }
+            });
+            
+            const resultDiv = document.getElementById('result');
+            resultDiv.classList.add('show');
+            resultDiv.classList.remove('success', 'partial', 'error');
+            
+            const percentage = Math.round((correct / total) * 100);
+            
+            if (correct === total) {
+                resultDiv.classList.add('success');
+                resultDiv.innerHTML = `🎉 Отлично! Все ответы правильные! (${correct}/${total})`;
+            } else if (correct >= total * 0.7) {
+                resultDiv.classList.add('partial');
+                resultDiv.innerHTML = `👍 Хороший результат! Правильных ответов: ${correct} из ${total} (${percentage}%)`;
+            } else {
+                resultDiv.classList.add('error');
+                resultDiv.innerHTML = `📚 Нужно повторить правила. Правильных ответов: ${correct} из ${total} (${percentage}%)`;
+            }
+        }
+        
+        function showAnswers() {
+            const inputs = document.querySelectorAll('.word-input');
+            inputs.forEach(input => {
+                const correctAnswer = input.getAttribute('data-answer');
+                input.value = correctAnswer;
+                input.classList.remove('incorrect');
+                input.classList.add('correct');
+            });
+            
+            const resultDiv = document.getElementById('result');
+            resultDiv.classList.add('show', 'success');
+            resultDiv.innerHTML = '💡 Показаны правильные ответы для самопроверки';
+        }
+        
+        function resetForm() {
+            const inputs = document.querySelectorAll('.word-input');
+            inputs.forEach(input => {
+                input.value = '';
+                input.classList.remove('correct', 'incorrect');
+            });
+            
+            const resultDiv = document.getElementById('result');
+            resultDiv.classList.remove('show', 'success', 'partial', 'error');
+        }
+    </script>
+</body>
+</html>
